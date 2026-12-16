@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------
+# Scenario 2 (inspired by Voyager 1, November 2023 - April 2024)
+# A memory chip dies. 256 words containing flight code read as 0xFFFF.
+# The processor crashes, the watchdog resets it, it crashes again...
+# ---------------------------------------------------------------------
+run 3
+deadchip 0x100 256
+run 3
+status
+dump 0x100 4
+#
+# A reset cannot help: the code itself is gone.
+reset
+run 3
+#
+# The fix: take the code from the ground reference image and move it
+# to free memory. Every jump, call and data address pointing into the
+# moved block must be patched. The relocation table produced by the
+# assembler tells which words are addresses and which are just data.
+relocate 0x100 0x400
+dump 0x000 1
+dump 0x400 6
+reset
+run 5

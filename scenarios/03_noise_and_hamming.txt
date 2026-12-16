@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------
+# Scenario 3: a noisy channel and a tolerant frame synchronizer.
+# The sync marker is 32 bits long. If the receiver demands a perfect
+# match, a single flipped bit in a marker loses the frame. Allowing a
+# few mismatching bits (Hamming distance) keeps the lock.
+# ---------------------------------------------------------------------
+noise 0.01
+seed 42
+tol 0
+run 12
+#
+# Same noise, but now up to 3 marker bits may differ:
+tol 3
+run 12
+#
+# Note the checksum errors: frame sync does not correct the data.
+# That is the job of error-correcting codes (Voyager: convolutional
+# code, then Reed-Solomon from Uranus onwards).
+noise 0
+run 5

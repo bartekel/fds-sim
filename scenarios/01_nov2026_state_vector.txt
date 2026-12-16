@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------
+# Scenario 1 (inspired by Voyager 1, November-December 2026)
+# One bit of the state vector flips. The transmitter keeps working,
+# the ground hears the carrier, but there is no frame sync.
+# ---------------------------------------------------------------------
+# Healthy spacecraft first:
+run 5
+#
+# Something flips bit 3 of the sync marker kept in the state vector:
+flip 0x080 3
+run 5
+#
+# First idea: reset the processor. Does it help?
+reset
+run 3
+# No: RAM (CMOS) keeps the corrupted setting across a reset.
+#
+# Engineers compare memory with their reference documentation
+# (for Voyager: records from 1981 pointed at the state vector):
+diff
+dump 0x080 3
+#
+# Fix: reset AND rewrite the state vector with known good values.
+fixsv
+reset
+run 5

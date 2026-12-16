@@ -1,0 +1,4 @@
+fdsasm
+fds-sim
+prog/*.img
+*.o
