@@ -16,6 +16,8 @@ I teach labs in introductory computer science and programming at Poznan Universi
 
 Voyager is the best answer I know. When a memory chip died in 2024, the engineers had no simulator and no new compiler. They had yellowed printouts, a list of addresses and exactly the knowledge from those labs: what a word, an address, a jump and a pointer are, and why every one of them must be patched when code moves. In November 2026 one bad bit in memory was enough to make the probe send a carrier with nothing on it.
 
+I care a lot about building bridges to my students' world. They arrive with phones, games and chatbots that write code for them, so a whiteboard full of ones and zeros can look like a museum to them. I don't want to give up on the fundamentals because of that, or water them down into a fairy tale. I'd rather hand them a good story and something they can break and fix themselves. To cross that bridge, though, they still need to understand bits, addresses and what the processor actually executes.
+
 I wrote about the November 2026 outage and the people who fixed it in an essay, ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (Polish, roughly "J23 is transmitting again", a nod to a Polish 1960s spy series), on my blog TechSimplified by Bart. This repository is the hands-on part. A second, more technical post on Voyager's computers, memory and signal is in the works, and this simulator will be its playground. I also wrote it for fun, as an excuse to get back to C after many years.
 
 ## Build and run

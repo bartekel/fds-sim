@@ -16,6 +16,8 @@ Prowadzę laboratoria z podstaw informatyki i programowania na Politechnice Pozn
 
 Voyager jest najlepszą odpowiedzią, jaką znam. Kiedy w 2024 roku padła kość pamięci, inżynierowie nie mieli symulatora ani nowego kompilatora. Mieli pożółkłe wydruki, kartkę z adresami i wiedzę dokładnie z tych zajęć: co to jest słowo, adres, skok, wskaźnik i dlaczego po przeniesieniu kodu każdy z nich trzeba poprawić. W listopadzie 2026 jeden zły bit w pamięci wystarczył, żeby sonda nadawała falę nośną bez żadnej treści.
 
+Zależy mi na budowaniu mostów do świata moich studentów. Przychodzą z telefonami, grami i czatbotami, które piszą za nich kod, więc tablica pełna zer i jedynek wydaje się im muzeum. Nie chcę przez to odpuszczać podstaw ani ich upraszczać do bajki. Wolę dać do ręki dobrą historię i coś, co można samemu zepsuć i naprawić. Żeby jednak przejść przez ten most, i tak trzeba rozumieć bity, adresy i to, co procesor naprawdę wykonuje.
+
 Historię awarii z listopada 2026 i ludzi, którzy ją naprawiali, opisałem w eseju [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) na moim blogu TechSimplified by Bart. To jest jego część praktyczna. Drugi wpis, bardziej techniczny (komputery Voyagera, pamięć i sygnał), jest w przygotowaniu, a ten symulator będzie jego placem zabaw. Napisałem go też dla frajdy, bo przy okazji wracam do C po latach.
 
 ## Kompilacja i uruchomienie
