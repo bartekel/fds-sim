@@ -10,6 +10,14 @@ In November 2026 Voyager 1, one light-day from Earth, kept sending its carrier b
 
 > **This is a teaching model, not the real FDS.** The real FDS instruction set and flight software are not public. Only the proportions and constraints are borrowed: 16-bit words, 8K words of memory in two banks, only the lower 4K directly addressable, "registers" kept in ordinary RAM, a small instruction set, a fixed time slot for DMA in every instruction. Everything else is invented.
 
+## Why this exists
+
+I teach labs in introductory computer science and programming at Poznan University of Technology (Politechnika Poznańska). Students add numbers in two's complement, convert to hex, build adders from logic gates and write their first programs in assembly and C. Every year someone asks the same question: why do I need this if the compiler does it for me? Many are also surprised that every processor has its own instruction set.
+
+Voyager is the best answer I know. When a memory chip died in 2024, the engineers had no simulator and no new compiler. They had yellowed printouts, a list of addresses and exactly the knowledge from those labs: what a word, an address, a jump and a pointer are, and why every one of them must be patched when code moves. In November 2026 one bad bit in memory was enough to make the probe send a carrier with nothing on it.
+
+I wrote about the November 2026 outage and the people who fixed it in an essay, ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (Polish, roughly "J23 is transmitting again", a nod to a Polish 1960s spy series), on my blog TechSimplified by Bart. This repository is the hands-on part. A second, more technical post on Voyager's computers, memory and signal is in the works, and this simulator will be its playground. I also wrote it for fun, as an excuse to get back to C after many years.
+
 ## Build and run
 
 ```sh

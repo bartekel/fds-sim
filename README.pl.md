@@ -10,6 +10,14 @@ W listopadzie 2026 roku Voyager 1, oddalony o dzień świetlny od Ziemi, wysyła
 
 > **To model dydaktyczny, a nie prawdziwy FDS.** Lista rozkazów i oprogramowanie prawdziwego FDS nie są publiczne. Zapożyczone są tylko proporcje i ograniczenia: słowa 16-bitowe, 8K słów pamięci w dwóch bankach, bezpośrednio adresowalne tylko dolne 4K, „rejestry” w zwykłej pamięci RAM, mała lista rozkazów i stały takt na DMA w każdym rozkazie. Cała reszta jest wymyślona.
 
+## Skąd ten projekt
+
+Prowadzę laboratoria z podstaw informatyki i programowania na Politechnice Poznańskiej. Studenci dodają liczby w kodzie U2, przeliczają szesnastkowo, składają sumatory z bramek, piszą pierwsze programy w asemblerze i w C. Co roku ktoś zadaje to samo pytanie: po co mi to, skoro kompilator zrobi to za mnie? Wielu jest też zaskoczonych, że każdy procesor ma własną listę rozkazów.
+
+Voyager jest najlepszą odpowiedzią, jaką znam. Kiedy w 2024 roku padła kość pamięci, inżynierowie nie mieli symulatora ani nowego kompilatora. Mieli pożółkłe wydruki, kartkę z adresami i wiedzę dokładnie z tych zajęć: co to jest słowo, adres, skok, wskaźnik i dlaczego po przeniesieniu kodu każdy z nich trzeba poprawić. W listopadzie 2026 jeden zły bit w pamięci wystarczył, żeby sonda nadawała falę nośną bez żadnej treści.
+
+Historię awarii z listopada 2026 i ludzi, którzy ją naprawiali, opisałem w eseju [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) na moim blogu TechSimplified by Bart. To jest jego część praktyczna. Drugi wpis, bardziej techniczny (komputery Voyagera, pamięć i sygnał), jest w przygotowaniu, a ten symulator będzie jego placem zabaw. Napisałem go też dla frajdy, bo przy okazji wracam do C po latach.
+
 ## Kompilacja i uruchomienie
 
 ```sh
