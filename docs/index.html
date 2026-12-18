@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nośna bez ramek: symulator łącza Voyagera</title>
+<style>
+:root{--bg:#0d110e;--panel:#151b17;--line:#26302a;--txt:#d6e2d9;--mut:#8a9a8f;--ph:#5dff8a;--warn:#ffb347;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,footer{max-width:1240px;margin:auto;padding:20px 24px 6px}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);max-width:900px}
+main{max-width:1240px;margin:auto;padding:12px 24px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+h2{font-size:15px;margin:0 0 8px;color:var(--ph);font-weight:600}
+h2 small{color:var(--mut);font-weight:400}
+label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}
+label.inline{display:flex;gap:6px;align-items:center;color:var(--txt)}
+input[type=text]{width:100%;background:#0a0e0b;border:1px solid var(--line);color:var(--txt);padding:6px 8px;border-radius:6px;font:14px ui-monospace,Menlo,monospace}
+input[type=range]{width:100%;accent-color:var(--ph)}
+select{background:#0a0e0b;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px;width:100%}
+button{background:#1f2a23;color:var(--txt);border:1px solid #33453a;border-radius:6px;padding:7px 10px;margin:6px 6px 0 0;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--ph)}
+.mono{font:12px/1.5 ui-monospace,Menlo,monospace;word-break:break-all}
+.sync{color:var(--warn)}.err{color:var(--bad);font-weight:700}.ok{color:var(--ph)}
+canvas.scope{display:block;margin:8px auto;border-radius:50%;box-shadow:0 0 0 9px #1c1c1c,0 0 0 11px #3a3a3a,inset 0 0 40px #000}
+canvas.flat{display:block;width:100%;border-radius:6px;background:#06110a}
+.status{font:600 14px ui-monospace,Menlo,monospace;padding:7px 9px;border-radius:6px;background:#0a0e0b;margin-top:8px}
+.note{color:var(--mut);font-size:12.5px;margin-top:6px}
+.wide{grid-column:1/-1}
+#log{height:150px;overflow-y:auto;background:#0a0e0b;border-radius:6px;padding:6px 8px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;margin-top:8px}
+.stats b{font-family:ui-monospace,Menlo,monospace;font-weight:500;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:12px}
+summary{cursor:pointer;color:var(--ph);font-weight:600}
+details p,details li{color:var(--txt);max-width:900px}
+details ol{padding-left:20px}
+footer{color:var(--mut);font-size:12.5px;padding-bottom:30px}
+a{color:var(--ph)}
+</style>
+</head>
+<body>
+<header>
+<h1>Nośna bez ramek <small style="color:var(--mut);font-weight:400">· symulator łącza Voyagera</small></h1>
+<p>Zabawka do wpisu na blogu <a href="https://techsimplifiedbybart.substack.com/">TechSimplified by Bart</a>. Wpisz meldunek, wybierz sposób modulacji, dodaj szumu i zobacz, kiedy odbiornik na Ziemi przestaje rozumieć, co mówi sonda. Wszystko dzieje się w przeglądarce, bez serwera.</p>
+<details>
+<summary>Co to jest i jak z tego korzystać</summary>
+<p>To zabawkowy model drogi, jaką meldunek z Voyagera pokonuje do anteny na Ziemi. Po lewej jest sonda: zamienia tekst na bity, dokleja na początku ramki słowo synchronizacji i nakłada wszystko na falę nośną. Po środku jest kanał, czyli prawie 26 miliardów kilometrów, po których z sygnału zostaje szept zagłuszany przez szum. Na końcu jest odbiornik, który musi odnaleźć w strumieniu bitów początek każdej ramki. Symulacja rusza sama. Wystarczy zmieniać ustawienia i patrzeć, co się dzieje na ekranach oraz w dzienniku na dole.</p>
+<p>Kilka doświadczeń na początek:</p>
+<ol>
+<li><b>Ile szumu wytrzyma łącze.</b> Przesuwaj w lewo suwak stosunku sygnału do szumu. Przy 0 dB na oscyloskopie widać już głównie szum, a meldunek dalej dochodzi. Gdzieś poniżej −6 dB odbiornik zaczyna gubić ramki.</li>
+<li><b>Prostokąt czy łagodne przejście.</b> Zmień kształt przejścia między bitami i patrz na widmo. Przy prostokącie energia rozlewa się szeroko w listki boczne, przy podniesionym cosinusie mieści się w węższym paśmie.</li>
+<li><b>Faza i Doppler.</b> Przy modulacji fazowej krzywa Lissajous to kreska, która przeskakuje między przekątnymi, gdy zmienia się bit. Wyłącz pętlę fazową: figura zacznie się obracać, bo sonda się oddala i faza ucieka. Odbiornik przestaje wtedy rozumieć bity.</li>
+<li><b>Nośna bez ramek.</b> Zaznacz „nadawaj samą nośną”. Na oscyloskopie sygnał jest, ale odbiornik nie znajdzie ani jednej ramki. Tak wyglądał Voyager 1 od 14 listopada 2026.</li>
+<li><b>Awaria z listopada.</b> Ustaw tolerancję na 0 i przestaw bit w słowie synchronizacji. Ramki znikają. Wyślij RESET FDS i poczekaj na odpowiedź: nic to nie da, bo zły bit siedzi w pamięci. Pomaga dopiero wpisanie wzorcowego wektora stanu.</li>
+<li><b>Tolerancja.</b> Suwak mówi, ile bitów słowa synchronizacji może się nie zgadzać, żeby odbiornik i tak uznał je za swoje (fachowo: odległość Hamminga). Większa tolerancja wybacza szum i przestawione bity, ale łatwiej wtedy o fałszywy alarm.</li>
+</ol>
+<p>Przy okazji: wpisz meldunek z polskimi literami i porównaj bajty. „Ż” w UTF-8 zajmuje dwa bajty, więc w 12 bajtach ramki zmieści się mniej znaków.</p>
+</details>
+</header>
+
+<main>
+<section>
+<h2>1. Meldunek w bitach <small>(nadajnik, FDS)</small></h2>
+<label for="msg">Treść meldunku (12 bajtów, UTF-8)</label>
+<input type="text" id="msg" value="VGR: ŻYJĘ!" maxlength="24">
+<label>Bajty szesnastkowo</label>
+<div id="hex" class="mono"></div>
+<label>Ramka: <span class="sync">słowo synchronizacji (32 bity)</span> + dane</label>
+<div id="bits" class="mono"></div>
+<p class="note">Polskie litery w UTF-8 zajmują po dwa bajty, więc „Ż” zje więcej miejsca w ramce niż „Z”.</p>
+</section>
+
+<section>
+<h2>2. Modulacja <small>(co zmieniamy w nośnej)</small></h2>
+<label for="mod">Sposób modulacji</label>
+<select id="mod">
+<option value="am">amplitudowa (jak latarka i Morse)</option>
+<option value="fsk">częstotliwościowa (jak stary modem)</option>
+<option value="bpsk" selected>fazowa (jak Voyager)</option>
+</select>
+<label for="shape">Kształt przejścia między bitami</label>
+<select id="shape">
+<option value="rect">prostokąt (skok)</option>
+<option value="rc" selected>podniesiony cosinus (łagodnie)</option>
+</select>
+<label class="inline"><input type="checkbox" id="carrier"> nadawaj samą nośną, bez danych</label>
+<label>Wektor stanu w pamięci FDS</label>
+<button id="flip">Przestaw bit w słowie synchronizacji</button>
+<button id="reset">Polecenie: RESET FDS</button>
+<button id="fix">Polecenie: wpisz wzorcowy wektor i RESET</button>
+<p class="note">Polecenia lecą dobę w jedną stronę. Tu doba trwa 3 sekundy, więc skutek zobaczysz po 6.</p>
+</section>
+
+<section>
+<h2>3. Oscyloskop <small>(to, co dociera do anteny)</small></h2>
+<canvas id="scope" class="scope" width="300" height="300"></canvas>
+<p class="note">Jasna linia: sygnał z szumem. Ciemna: to, co sonda naprawdę wysłała. Pionowe kreski oddzielają bity.</p>
+</section>
+
+<section>
+<h2>4. Kanał <small>(prawie 26 mld km pustki)</small></h2>
+<label for="snr">Stosunek sygnału do szumu: <span id="snrv"></span></label>
+<input type="range" id="snr" min="-16" max="30" step="0.5" value="12">
+<label for="dop">Przesunięcie Dopplera: <span id="dopv"></span></label>
+<input type="range" id="dop" min="0" max="0.06" step="0.002" value="0.01">
+<label for="speed">Tempo symulacji: <span id="speedv"></span></label>
+<input type="range" id="speed" min="0.1" max="6" step="0.1" value="1">
+<div class="stats">
+<span>Odebrane bity</span><b id="sBits">0</b>
+<span>Błędne bity (przed szukaniem ramek)</span><b id="sBer">–</b>
+</div>
+</section>
+
+<section>
+<h2>5. Krzywa Lissajous <small>(wzorzec w odbiorniku kontra sygnał)</small></h2>
+<canvas id="liss" class="scope" width="260" height="260"></canvas>
+<label class="inline"><input type="checkbox" id="pll" checked> pętla fazowa włączona („zatrzymaj figurę”)</label>
+<p class="note">Oś X to fala wzorcowa w odbiorniku, oś Y to sygnał z sondy. Przy modulacji fazowej kreska przeskakuje między przekątnymi. Wyłącz pętlę fazową przy niezerowym Dopplerze, a figura zacznie się obracać i odbiornik zgubi bity.</p>
+</section>
+
+<section>
+<h2>6. Widmo <small>(gdzie leży energia sygnału)</small></h2>
+<canvas id="spec" class="flat" width="420" height="200"></canvas>
+<p class="note">Oś pozioma: częstotliwość w okresach na jeden bit, oś pionowa: decybele. Przełącz prostokąt na podniesiony cosinus i zobacz, jak opadają listki boczne. Łagodne przejścia zajmują mniej pasma.</p>
+</section>
+
+<section>
+<h2>7. Odbiornik w Canberze <small>(szukanie ramek)</small></h2>
+<label for="tol">Ile niezgodnych bitów w słowie synchronizacji wybaczamy: <span id="tolv"></span></label>
+<input type="range" id="tol" min="0" max="8" step="1" value="2">
+<div id="status" class="status">SZUKAM SŁOWA SYNCHRONIZACJI</div>
+<div class="stats">
+<span>Dostarczone ramki</span><b id="sFrames">0</b>
+<span>Błędne bity w dostarczonych danych</span><b id="sDataErr">0</b>
+<span>Ostatni meldunek</span><b id="sLast" class="ok">–</b>
+</div>
+<p class="note">Odbiornik zaczyna oddawać dane po dwóch kolejnych słowach synchronizacji, a trzecie potwierdza, że wszystko się zgadza. Dwa chybienia z rzędu oznaczają utratę ramek. Sprawdzamy też słowo odwrócone, bo pętla fazowa może złapać falę „do góry nogami”.</p>
+</section>
+
+<section class="wide">
+<h2>Dziennik</h2>
+<div id="log" class="mono"></div>
+</section>
+</main>
+
+<footer>
+<p><b>Uproszczenia.</b> Na jeden bit przypadają tu 4 okresy nośnej. Prawdziwy Voyager nadaje w paśmie X (ok. 8,4 GHz), dane moduluje na podnośnej i chroni kodem splotowym, którego tu nie ma. Słowo synchronizacji 0x1ACFFC1D jest umowne (to znacznik z protokołów CCSDS), prawdziwy wzorzec Voyagera jest inny. Pętla fazowa i kształtowanie impulsów są mocno uproszczone. Emulator samego komputera FDS: <a href="https://github.com/bartekel/fds-sim">github.com/bartekel/fds-sim</a>.</p>
+</footer>
+
+<script>
+"use strict";
+const SPB = 32;          // próbek na bit
+const FC = 4;            // okresy nośnej na bit
+const L = 12;            // bajtów danych w ramce
+const FRAME = 32 + L * 8;
+const SYNC_OK = 0x1ACFFC1D >>> 0;
+const DAY = 3000;        // „doba” w ms
+const $ = id => document.getElementById(id);
+
+const syncBits = w => { const a = []; for (let i = 31; i >= 0; i--) a.push((w >>> i) & 1); return a; };
+const SB = syncBits(SYNC_OK);
+
+// ---------- nadajnik ----------
+let syncTx = SYNC_OK, flipped = new Set();
+let dataBytes = new Uint8Array(L);
+let txBits = [], txPos = 0;
+
+function encodeText() {
+  const enc = new TextEncoder().encode($('msg').value);
+  dataBytes = new Uint8Array(L);
+  dataBytes.set(enc.slice(0, L));
+  renderBytes();
+}
+function frameBits() {
+  const b = syncBits(syncTx);
+  for (const by of dataBytes) for (let i = 7; i >= 0; i--) b.push((by >> i) & 1);
+  return b;
+}
+function nextBit() {
+  if (txPos >= txBits.length) { txBits = frameBits(); txPos = 0; }
+  return txBits[txPos++];
+}
+function renderBytes() {
+  $('hex').textContent = Array.from(dataBytes, b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+  const sb = syncBits(syncTx);
+  let h = '<span class="sync">';
+  sb.forEach((b, i) => { h += flipped.has(i) ? `<span class="err">${b}</span>` : b; if (i % 8 === 7) h += ' '; });
+  h += '</span>';
+  for (const by of dataBytes) h += by.toString(2).padStart(8, '0') + ' ';
+  $('bits').innerHTML = h;
+}
+
+// ---------- stan sygnału i odbiornika ----------
+let ph = 0, refNom = 0, dop = 0, vPrev = 1;
+let thR = 0, fR = 0;
+const scR = [], scS = [], lx = [], ly = [];
+const spec = new Float32Array(1024); let specPos = 0;
+
+let rx = [], rxBase = 0, nBits = 0, rawErr = 0, rawCnt = 0;
+let st = 'SZUKAM', hits = 0, miss = 0, nextAt = -1, lastSyncEnd = -1, pol = 0;
+let frames = 0, dataErr = 0;
+
+function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+const keep = (a, n) => { if (a.length > n) a.splice(0, a.length - n); };
+
+function stepBit() {
+  const mod = $('mod').value, rc = $('shape').value === 'rc', carrierOnly = $('carrier').checked;
+  const sigma = Math.sqrt(0.5 / Math.pow(10, +$('snr').value / 10));
+  const df = +$('dop').value, pll = $('pll').checked;
+  const b = carrierOnly ? 1 : nextBit();
+  const d = b ? 1 : -1;
+  let I = 0, Q = 0, a0r = 0, a0i = 0, a1r = 0, a1i = 0;
+
+  for (let k = 0; k < SPB; k++) {
+    let v;
+    if (carrierOnly) v = 1;
+    else if (rc) { const t = Math.min(1, k / (SPB / 2)); v = vPrev + (d - vPrev) * (1 - Math.cos(Math.PI * t)) / 2; }
+    else v = d;
+
+    const f = (mod === 'fsk' && !carrierOnly) ? FC + v : FC;
+    ph += 2 * Math.PI * f / SPB;
+    refNom += 2 * Math.PI * FC / SPB;
+    dop += 2 * Math.PI * df / SPB;
+    const phase = ph + dop;
+    let s;
+    if (mod === 'am') s = (carrierOnly ? 1 : 0.6 + 0.4 * v) * Math.cos(phase);
+    else if (mod === 'fsk') s = Math.cos(phase);
+    else s = v * Math.cos(phase);
+    const r = s + sigma * gauss();
+
+    thR += fR;
+    const pr = refNom + thR;
+    if (k >= SPB / 2) {
+      I += r * Math.cos(pr); Q -= r * Math.sin(pr);
+      const t0 = 2 * Math.PI * (FC - 1) * k / SPB, t1 = 2 * Math.PI * (FC + 1) * k / SPB;
+      a0r += r * Math.cos(t0); a0i += r * Math.sin(t0);
+      a1r += r * Math.cos(t1); a1i += r * Math.sin(t1);
+    }
+    scR.push(r); scS.push(s); lx.push(Math.cos(pr)); ly.push(r);
+    spec[specPos++ % spec.length] = s;
+  }
+  vPrev = carrierOnly ? 1 : d;
+  keep(scR, 512); keep(scS, 512); keep(lx, 512); keep(ly, 512);
+
+  // pętla fazowa (Costas, w uproszczeniu)
+  let err = Math.atan2(Q, I);
+  if (err > Math.PI / 2) err -= Math.PI; else if (err < -Math.PI / 2) err += Math.PI;
+  if (pll && mod !== 'fsk') { thR += 0.3 * err; fR += 0.0015 * err; }
+  else fR = 0;
+
+  let bit;
+  if (mod === 'bpsk') bit = I > 0 ? 1 : 0;
+  else if (mod === 'am') bit = Math.hypot(I, Q) / (SPB / 4) > 0.6 ? 1 : 0;
+  else bit = (a1r * a1r + a1i * a1i) > (a0r * a0r + a0i * a0i) ? 1 : 0;
+
+  if (!carrierOnly) { rawCnt++; if ((bit ^ pol) !== b) rawErr++; }
+  receive(bit);
+}
+
+// ---------- synchronizacja ramek ----------
+const rxAt = i => rx[i - rxBase];
+function dist(start, inv) { let x = 0; for (let i = 0; i < 32; i++) if ((rxAt(start + i) ^ inv) !== SB[i]) x++; return x; }
+
+function receive(bit) {
+  rx.push(bit); nBits++;
+  if (rx.length > 4000) { rx.splice(0, 2000); rxBase += 2000; }
+  const N = nBits, tol = +$('tol').value;
+
+  if (st === 'SZUKAM') {
+    if (N >= 32) for (const inv of [0, 1]) {
+      if (dist(N - 32, inv) <= tol) {
+        pol = inv; hits = 1; miss = 0; st = 'KANDYDAT'; nextAt = N + FRAME; lastSyncEnd = N;
+        log(`Znalazłem słowo synchronizacji${inv ? ' (odwrócone, pętla złapała fazę przesuniętą o 180°)' : ''}. Czekam na drugie.`);
+        break;
+      }
+    }
+  } else if (N === nextAt) {
+    const dd = dist(N - 32, pol);
+    if (dd <= tol) {
+      hits++; miss = 0;
+      deliver(lastSyncEnd);
+      if (hits === 2) log('Drugie słowo synchronizacji tam, gdzie powinno być. Oddaję dane.');
+      if (hits === 3) log('Trzecie słowo synchronizacji: wszystko się zgadza.');
+      st = hits >= 3 ? 'POTWIERDZONA' : 'SYNCHRONIZACJA';
+    } else {
+      miss++;
+      if (hits < 2 || miss >= 2) {
+        log(`Nie ma słowa synchronizacji tam, gdzie powinno być (różni się ${dd} bitów). Brak ramek, wracam do szukania.`);
+        st = 'SZUKAM'; hits = 0; miss = 0;
+      } else log(`Jedno słowo synchronizacji się nie zgadza (różni się ${dd} bitów). Daję jeszcze jedną szansę.`);
+    }
+    lastSyncEnd = N; nextAt = N + FRAME;
+  }
+}
+
+function deliver(start) {
+  const bytes = new Uint8Array(L);
+  let e = 0;
+  for (let i = 0; i < L * 8; i++) {
+    const v = rxAt(start + i) ^ pol;
+    bytes[i >> 3] |= v << (7 - (i & 7));
+    if (v !== ((dataBytes[i >> 3] >> (7 - (i & 7))) & 1)) e++;
+  }
+  frames++; dataErr += e;
+  const txt = new TextDecoder('utf-8', { fatal: false }).decode(bytes).replace(/\0+$/, '');
+  const el = $('sLast'); el.textContent = txt || '(pusto)'; el.className = e ? 'err' : 'ok';
+}
+
+// ---------- polecenia z Ziemi ----------
+function command(name, effect, done) {
+  log(`→ Wysyłam polecenie ${name}. Do sondy dotrze za „dobę” (${DAY / 1000} s).`);
+  setTimeout(() => log(`Sonda dostała polecenie ${name}. Skutek zobaczymy na Ziemi za kolejną dobę.`), DAY);
+  setTimeout(() => { effect(); log(done); }, 2 * DAY);
+}
+$('flip').onclick = () => {
+  if (flipped.size >= 32) return;
+  let i; do { i = Math.floor(Math.random() * 32); } while (flipped.has(i));
+  flipped.add(i); syncTx = (syncTx ^ (1 << (31 - i))) >>> 0;
+  renderBytes();
+  log(`Na sondzie przestawił się bit nr ${i} słowa synchronizacji (razem: ${flipped.size}). Nadajnik dalej działa, nośna dalej jest.`);
+};
+$('reset').onclick = () => command('RESET FDS', () => {},
+  flipped.size ? 'Canberra: FDS zresetowany, ale RAM pamięta zły wektor stanu. Ramek dalej nie ma.' : 'Canberra: FDS zresetowany, wszystko po staremu.');
+$('fix').onclick = () => command('wpisz wektor + RESET', () => { syncTx = SYNC_OK; flipped.clear(); renderBytes(); },
+  'Canberra: FDS ma wzorcowy wektor stanu. Ramki powinny wrócić.');
+
+// ---------- rysowanie ----------
+function scopeBg(ctx, w, h) {
+  const g = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2);
+  g.addColorStop(0, '#0d3018'); g.addColorStop(1, '#020a05');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(93,255,138,.12)'; ctx.lineWidth = 1;
+  for (let i = 1; i < 8; i++) {
+    ctx.beginPath(); ctx.moveTo(i * w / 8, 0); ctx.lineTo(i * w / 8, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * h / 8); ctx.lineTo(w, i * h / 8); ctx.stroke();
+  }
+}
+function trace(ctx, pts, color, width, glow) {
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.shadowColor = color; ctx.shadowBlur = glow;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+const clamp = v => Math.max(-1.6, Math.min(1.6, v));
+
+function drawScope() {
+  const c = $('scope'), x = c.getContext('2d'), w = c.width, h = c.height, n = SPB * 4;
+  scopeBg(x, w, h);
+  const s = scS.slice(-n), r = scR.slice(-n);
+  const off = (nBits * SPB) % SPB;
+  x.strokeStyle = 'rgba(255,179,71,.35)';
+  for (let k = 0; k <= 4; k++) { const px = 20 + (k * SPB - off) * (w - 40) / n; if (px > 20 && px < w - 20) { x.beginPath(); x.moveTo(px, 40); x.lineTo(px, h - 40); x.stroke(); } }
+  trace(x, s.map((v, i) => [20 + i * (w - 40) / n, h / 2 - clamp(v) * 70]), 'rgba(93,255,138,.25)', 2, 0);
+  trace(x, r.map((v, i) => [20 + i * (w - 40) / n, h / 2 - clamp(v) * 70]), '#7dffa2', 1.4, 8);
+}
+function drawLiss() {
+  const c = $('liss'), x = c.getContext('2d'), w = c.width, h = c.height, n = SPB * 2;
+  scopeBg(x, w, h);
+  const a = lx.slice(-n), b = ly.slice(-n);
+  trace(x, a.map((v, i) => [w / 2 + v * 90, h / 2 - clamp(b[i]) * 80]), '#7dffa2', 1.4, 8);
+}
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len;
+    for (let i = 0; i < n; i += len) for (let k = 0; k < len / 2; k++) {
+      const c = Math.cos(ang * k), s = Math.sin(ang * k);
+      const ur = re[i + k], ui = im[i + k];
+      const vr = re[i + k + len / 2] * c - im[i + k + len / 2] * s, vi = re[i + k + len / 2] * s + im[i + k + len / 2] * c;
+      re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+    }
+  }
+}
+function drawSpec() {
+  const c = $('spec'), x = c.getContext('2d'), w = c.width, h = c.height, N = spec.length;
+  const re = new Float64Array(N), im = new Float64Array(N);
+  for (let i = 0; i < N; i++) re[i] = spec[(specPos + i) % N] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
+  fft(re, im);
+  const maxBin = 10 * N / SPB; // do 10 okresów na bit
+  x.fillStyle = '#06110a'; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(138,154,143,.8)'; x.font = '11px ui-monospace,monospace';
+  x.strokeStyle = 'rgba(93,255,138,.1)';
+  for (let f = 0; f <= 10; f += 2) { const px = 30 + f / 10 * (w - 40); x.beginPath(); x.moveTo(px, 5); x.lineTo(px, h - 18); x.stroke(); x.fillText(f, px - 3, h - 5); }
+  for (let db = 0; db >= -60; db -= 20) { const py = 5 + (-db / 70) * (h - 25); x.fillText(db, 2, py + 4); }
+  let peak = 1e-9; const mag = [];
+  for (let k = 0; k < maxBin; k++) { const m = Math.hypot(re[k], im[k]); mag.push(m); if (m > peak) peak = m; }
+  trace(x, mag.map((m, k) => { const db = Math.max(-70, 20 * Math.log10(m / peak + 1e-12)); return [30 + k / maxBin * (w - 40), 5 + (-db / 70) * (h - 25)]; }), '#7dffa2', 1.2, 4);
+}
+
+const fmt = (v, d) => v.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+function updateUi() {
+  $('snrv').textContent = fmt(+$('snr').value, 1) + ' dB';
+  $('dopv').textContent = fmt(+$('dop').value, 3) + ' okresu nośnej na bit';
+  $('speedv').textContent = fmt(+$('speed').value, 1) + ' bitu na klatkę';
+  $('tolv').textContent = $('tol').value;
+  $('sBits').textContent = nBits;
+  $('sBer').textContent = rawCnt ? fmt(100 * rawErr / rawCnt, 2) + '%' : '–';
+  $('sFrames').textContent = frames;
+  $('sDataErr').textContent = dataErr;
+  const names = { SZUKAM: 'SZUKAM SŁOWA SYNCHRONIZACJI', KANDYDAT: 'MAM JEDNO SŁOWO, CZEKAM NA DRUGIE', SYNCHRONIZACJA: 'RAMKI SĄ, ODDAJĘ DANE', POTWIERDZONA: 'RAMKI SĄ, SYNCHRONIZACJA POTWIERDZONA' };
+  const s = $('status'); s.textContent = names[st];
+  s.style.color = st === 'SZUKAM' ? 'var(--bad)' : st === 'KANDYDAT' ? 'var(--warn)' : 'var(--ph)';
+}
+
+function log(t) {
+  const el = $('log'), d = document.createElement('div');
+  d.textContent = new Date().toLocaleTimeString('pl-PL') + '  ' + t;
+  el.appendChild(d); el.scrollTop = el.scrollHeight;
+  while (el.children.length > 200) el.removeChild(el.firstChild);
+}
+
+let acc = 0, frameNo = 0;
+function loop() {
+  acc += +$('speed').value;
+  while (acc >= 1) { stepBit(); acc--; }
+  drawScope(); drawLiss();
+  if (frameNo++ % 6 === 0) { drawSpec(); updateUi(); }
+  requestAnimationFrame(loop);
+}
+
+$('msg').addEventListener('input', encodeText);
+$('carrier').addEventListener('change', e => log(e.target.checked ? 'Sonda nadaje samą nośną. Odbiornik słyszy, że sonda jest, ale nie wie, co mówi.' : 'Sonda znów moduluje nośną danymi.'));
+$('pll').addEventListener('change', e => log(e.target.checked ? 'Pętla fazowa włączona: odbiornik dogania fazę sygnału.' : 'Pętla fazowa wyłączona: przy Dopplerze faza będzie uciekać.'));
+$('mod').addEventListener('change', () => { thR = 0; fR = 0; log('Zmiana modulacji na: ' + $('mod').selectedOptions[0].text + '.'); });
+encodeText();
+log('Start. Voyager nadaje ramki: słowo synchronizacji i 12 bajtów meldunku.');
+loop();
+</script>
+</body>
+</html>
