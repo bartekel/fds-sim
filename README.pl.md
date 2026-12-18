@@ -29,6 +29,8 @@ Instrukcje są w katalogu [`docs/`](docs/), a konsolę buduje `make web` (szczeg
 
 ![Scenariusz 01: jeden bit w wektorze stanu, nośna bez ramek i naprawa](docs/fds-sim-scenariusz-01.gif)
 
+To samo w wersji filmowej, z dźwiękami plazmy międzygwiazdowej nagranymi przez Voyagera 1 w tle: [YouTube](https://youtu.be/pSxEyQg49ec).
+
 ## Kompilacja i uruchomienie
 
 ```sh

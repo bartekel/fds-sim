@@ -29,6 +29,8 @@ Both pages have a Polish interface (the console output is in English). Guides ar
 
 ![Scenario 01: one flipped bit in the state vector, carrier without frames, and the fix](docs/fds-sim-scenariusz-01.gif)
 
+The same as a video, with interstellar plasma sounds recorded by Voyager 1 in the background: [YouTube](https://youtu.be/pSxEyQg49ec).
+
 ## Build and run
 
 ```sh
