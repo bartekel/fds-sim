@@ -8,6 +8,17 @@ W listopadzie 2026 roku Voyager 1, oddalony o dzień świetlny od Ziemi, wysyła
 
 `fds-sim` pozwala zepsuć i naprawić taki komputer na własnym laptopie.
 
+## Zobacz i spróbuj w przeglądarce
+
+Projekt powstał do serii wpisów o Voyagerze na blogu TechSimplified by Bart. Ma pokazać od środka dwie prawdziwe awarie sondy i pozwolić samemu je wywołać i naprawić. Są dwie strony, obie działają bez instalacji:
+
+- **[Konsola fds-sim](https://bartekel.github.io/fds-sim/konsola.html): komputer na pokładzie.** Ten sam emulator w C co w tym repozytorium, skompilowany do WebAssembly. Przyciski odtwarzają scenariusze: zły bit w wektorze stanu (listopad 2026), martwa kość pamięci i przenoszenie kodu (2023/24), szum w kanale. Potem można psuć samemu: `flip`, `diff`, `poke`, `relocate`.
+- **[Symulator łącza](https://bartekel.github.io/fds-sim/): droga ramki na Ziemię.** Nośna, modulacja (amplitudowa, częstotliwościowa, fazowa), szum, Doppler, krzywa Lissajous, widmo i odbiornik szukający słowa synchronizacji. Pokazuje, co właściwie znaczy „nośna jest, ramek nie ma”. To osobna strona w JavaScripcie, niezależna od emulatora.
+
+![Scenariusz 01: jeden bit w wektorze stanu, nośna bez ramek i naprawa](docs/fds-sim-scenariusz-01.gif)
+
+To samo w wersji filmowej, z dźwiękami plazmy międzygwiazdowej nagranymi przez Voyagera 1 w tle: [YouTube](https://youtu.be/pSxEyQg49ec). Instrukcje obu stron są w katalogu [`docs/`](docs/), a konsolę buduje `make web` (szczegóły w [`web/build.py`](web/build.py)).
+
 > **To model dydaktyczny, a nie prawdziwy FDS.** Lista rozkazów i oprogramowanie prawdziwego FDS nie są publiczne. Zapożyczone są tylko proporcje i ograniczenia: słowa 16-bitowe, 8K słów pamięci w dwóch bankach, bezpośrednio adresowalne tylko dolne 4K, „rejestry” w zwykłej pamięci RAM, mała lista rozkazów i stały takt na DMA w każdym rozkazie. Cała reszta jest wymyślona.
 
 ## Skąd ten projekt
@@ -18,18 +29,13 @@ Voyager jest najlepszą odpowiedzią, jaką znam. Kiedy w 2024 roku padła koś�
 
 Zależy mi na budowaniu mostów do świata moich studentów. Przychodzą z telefonami, grami i czatbotami, które piszą za nich kod, więc tablica pełna zer i jedynek wydaje się im muzeum. Nie chcę przez to odpuszczać podstaw ani ich upraszczać do bajki. Wolę dać do ręki dobrą historię i coś, co można samemu zepsuć i naprawić. Żeby jednak przejść przez ten most, i tak trzeba rozumieć bity, adresy i to, co procesor naprawdę wykonuje.
 
-Historię awarii z listopada 2026 i ludzi, którzy ją naprawiali, opisałem w eseju [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) na moim blogu TechSimplified by Bart. To jest jego część praktyczna. Drugi wpis, bardziej techniczny (komputery Voyagera, pamięć i sygnał), jest w przygotowaniu, a ten symulator będzie jego placem zabaw. Napisałem go też dla frajdy, bo przy okazji wracam do C po latach.
+Seria na blogu [TechSimplified by Bart](https://techsimplifiedbybart.substack.com/):
 
-## W przeglądarce, bez instalacji
+1. [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje): esej o awarii z listopada 2026 i ludziach, którzy ją naprawiali.
+2. „4/0, czyli o brakach w pamięci Voyagera”: komputery i pamięć sondy oraz przenoszenie kodu w 2024 roku. To do niego powstała konsola fds-sim.
+3. Wpis o sygnale (w przygotowaniu): nośna, modulacja i ramki. Do niego powstał symulator łącza.
 
-- [**Konsola fds-sim**](https://bartekel.github.io/fds-sim/konsola.html): ten sam emulator, skompilowany do WebAssembly, z przyciskami do odtwarzania scenariuszy.
-- [**Symulator łącza Voyagera**](https://bartekel.github.io/fds-sim/): co dzieje się z ramką w drodze na Ziemię (nośna, modulacja, szum, słowo synchronizacji).
-
-Instrukcje są w katalogu [`docs/`](docs/), a konsolę buduje `make web` (szczegóły w [`web/build.py`](web/build.py)).
-
-![Scenariusz 01: jeden bit w wektorze stanu, nośna bez ramek i naprawa](docs/fds-sim-scenariusz-01.gif)
-
-To samo w wersji filmowej, z dźwiękami plazmy międzygwiazdowej nagranymi przez Voyagera 1 w tle: [YouTube](https://youtu.be/pSxEyQg49ec).
+Napisałem to wszystko też dla frajdy, bo przy okazji wracam do C po latach.
 
 ## Kompilacja i uruchomienie
 
