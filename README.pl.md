@@ -20,9 +20,14 @@ Zależy mi na budowaniu mostów do świata moich studentów. Przychodzą z telef
 
 Historię awarii z listopada 2026 i ludzi, którzy ją naprawiali, opisałem w eseju [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) na moim blogu TechSimplified by Bart. To jest jego część praktyczna. Drugi wpis, bardziej techniczny (komputery Voyagera, pamięć i sygnał), jest w przygotowaniu, a ten symulator będzie jego placem zabaw. Napisałem go też dla frajdy, bo przy okazji wracam do C po latach.
 
-## Symulator łącza w przeglądarce
+## W przeglądarce, bez instalacji
 
-Emulator pokazuje, co dzieje się w komputerze sondy. Co dzieje się z ramką po drodze na Ziemię (nośna, modulacja, szum, słowo synchronizacji), pokazuje strona [**Symulator łącza Voyagera**](https://bartekel.github.io/fds-sim/). Kod i instrukcja są w katalogu [`docs/`](docs/). Działa w przeglądarce, bez instalacji.
+- [**Konsola fds-sim**](https://bartekel.github.io/fds-sim/konsola.html): ten sam emulator, skompilowany do WebAssembly, z przyciskami do odtwarzania scenariuszy.
+- [**Symulator łącza Voyagera**](https://bartekel.github.io/fds-sim/): co dzieje się z ramką w drodze na Ziemię (nośna, modulacja, szum, słowo synchronizacji).
+
+Instrukcje są w katalogu [`docs/`](docs/), a konsolę buduje `make web` (szczegóły w [`web/build.py`](web/build.py)).
+
+![Scenariusz 01: jeden bit w wektorze stanu, nośna bez ramek i naprawa](docs/fds-sim-scenariusz-01.gif)
 
 ## Kompilacja i uruchomienie
 

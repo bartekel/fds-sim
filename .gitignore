@@ -2,3 +2,5 @@ fdsasm
 fds-sim
 prog/*.img
 *.o
+web/fds-sim.wasm
+web/fds_img.h

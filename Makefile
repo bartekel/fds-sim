@@ -19,7 +19,10 @@ test: all
 	    || { echo "FAIL: $$s did not end with a healthy link"; exit 1; }; \
 	done; echo "all scenarios OK"
 
+web: prog/fds.img
+	python3 web/build.py
+
 clean:
 	rm -f fdsasm fds-sim prog/fds.img
 
-.PHONY: all test clean
+.PHONY: all test clean web

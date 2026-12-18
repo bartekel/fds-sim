@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fds-sim w przeglądarce: zepsuj i napraw komputer Voyagera</title>
+<style>
+:root{--bg:#0d110e;--panel:#151b17;--line:#26302a;--txt:#d6e2d9;--mut:#8a9a8f;--ph:#5dff8a;--warn:#ffb347;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1100px;margin:auto;padding:20px 24px 6px}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);max-width:900px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:12px}
+summary{cursor:pointer;color:var(--ph);font-weight:600}
+details p,details li{max-width:900px}
+table{border-collapse:collapse;font-size:14px}
+td{padding:2px 12px 2px 0;vertical-align:top}
+td code{color:var(--warn);white-space:nowrap}
+code{font-family:ui-monospace,Menlo,monospace}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+button{background:#1f2a23;color:var(--txt);border:1px solid #33453a;border-radius:6px;padding:7px 11px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--ph)}
+#term{background:#06100a;border:1px solid var(--line);border-radius:10px 10px 0 0;height:480px;overflow-y:auto;padding:10px 14px;font:13.5px/1.45 ui-monospace,Menlo,"DejaVu Sans Mono",monospace;white-space:pre-wrap;color:#aadcb9}
+#term .p{color:var(--warn);font-weight:700}#term .c{color:#6f8576}#term .y{color:var(--ph);font-weight:700}#term .n{color:var(--bad);font-weight:700}
+form{display:flex;background:#06100a;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:8px 14px;font:13.5px ui-monospace,Menlo,monospace}
+form span{color:var(--warn);font-weight:700;margin-right:8px}
+#cmd{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px}
+footer{color:var(--mut);font-size:12.5px;padding-bottom:30px}
+a{color:var(--ph)}
+</style>
+</head>
+<body>
+<header>
+<h1>fds-sim w przeglądarce <small style="color:var(--mut);font-weight:400">· zepsuj i napraw komputer Voyagera</small></h1>
+<p>Zabawkowy komputer danych w stylu Voyagera (FDS) wraz ze stacją naziemną. To ten sam kod w C, który leży w repozytorium <a href="https://github.com/bartekel/fds-sim">fds-sim</a>, skompilowany do WebAssembly. Nic nie trzeba instalować, wszystko działa w przeglądarce.</p>
+<details>
+<summary>Co to jest i jak z tego korzystać</summary>
+<p>Na pokładzie Voyagera komputer danych FDS zbiera pomiary i składa z nich ramki telemetrii, które lecą na Ziemię. Tutaj działa jego zabawkowy odpowiednik: mały procesor z 8K słów pamięci, program pokładowy, który nadaje meldunek „J23 ZNOWU NADAJE”, i odbiornik na Ziemi, który szuka w strumieniu bitów początku każdej ramki.</p>
+<p>Najprościej zacząć od przycisków scenariuszy. Każdy odtwarza jedną awarię krok po kroku, z komentarzami (po angielsku, jak w repozytorium):</p>
+<ul>
+<li><b>Scenariusz 01, listopad 2026.</b> W pamięci przestawia się jeden bit wektora stanu. Nośna jest, ramek nie ma. Reset nie pomaga, dopiero porównanie z obrazem wzorcowym wskazuje winne słowo.</li>
+<li><b>Scenariusz 02, lata 2023–2024.</b> Umiera kość pamięci, a razem z nią 256 słów kodu. Kod trzeba przenieść w wolne miejsce i poprawić wszystkie adresy, które na niego wskazywały.</li>
+<li><b>Scenariusz 03, szum.</b> Kanał przekłamuje bity. Odbiornik, który wymaga idealnego słowa synchronizacji, gubi ramki, a odrobina tolerancji je ratuje.</li>
+</ul>
+<p>Potem można psuć samemu. Polecenia wpisuje się w wierszu pod konsolą, a strzałki w górę i w dół przywołują poprzednie. Liczby można podawać dziesiętnie albo szesnastkowo (<code>0x080</code>).</p>
+<table>
+<tr><td><code>run 5</code></td><td>uruchom program pokładowy na 5 ramek i odbierz je na Ziemi</td></tr>
+<tr><td><code>status</code></td><td>stan procesora i odbiornika</td></tr>
+<tr><td><code>dump 0x080 4</code></td><td>pokaż 4 słowa pamięci od adresu 0x080, z deasemblacją</td></tr>
+<tr><td><code>diff</code></td><td>porównaj pamięć z obrazem wzorcowym na Ziemi</td></tr>
+<tr><td><code>flip 0x080 3</code></td><td>przestaw bit nr 3 w słowie 0x080 (promień kosmiczny, usterka)</td></tr>
+<tr><td><code>poke adres wartość</code></td><td>wpisz słowo do pamięci (polecenie z Ziemi)</td></tr>
+<tr><td><code>deadchip 0x100</code></td><td>kość pamięci umiera: 256 słów od 0x100 czyta się jako 0xFFFF</td></tr>
+<tr><td><code>relocate skąd dokąd n</code></td><td>przenieś n słów kodu i popraw adresy według tablicy relokacji</td></tr>
+<tr><td><code>restore adres n</code></td><td>przywróć n słów z obrazu wzorcowego</td></tr>
+<tr><td><code>fixsv</code></td><td>przywróć wektor stanu (0x080–0x08F)</td></tr>
+<tr><td><code>reset</code></td><td>reset procesora (pamięć RAM zostaje!)</td></tr>
+<tr><td><code>noise 0.01</code></td><td>prawdopodobieństwo przekłamania bitu w kanale</td></tr>
+<tr><td><code>tol 3</code></td><td>ile bitów słowa synchronizacji może się nie zgadzać</td></tr>
+<tr><td><code>help</code></td><td>lista poleceń w konsoli (po angielsku)</td></tr>
+</table>
+<p>Dobry pierwszy eksperyment własny: <code>flip 0x080 0</code>, <code>run 3</code>, a potem spróbuj samemu znaleźć i naprawić usterkę bez <code>fixsv</code>, tylko poleceniami <code>diff</code> i <code>poke</code>. „Od nowa” przywraca sondę do stanu fabrycznego.</p>
+</details>
+</header>
+
+<main>
+<div class="bar">
+<button data-s="01_nov2026_state_vector">Scenariusz 01: listopad 2026</button>
+<button data-s="02_2024_dead_chip">Scenariusz 02: martwa kość</button>
+<button data-s="03_noise_and_hamming">Scenariusz 03: szum</button>
+<button id="help">help</button>
+<button id="fresh">Od nowa</button>
+</div>
+<div id="term" aria-live="polite"></div>
+<form id="f" autocomplete="off"><span>fds&gt;</span><input id="cmd" aria-label="polecenie" spellcheck="false" autofocus></form>
+<p class="note">Model dydaktyczny, a nie prawdziwy FDS: lista rozkazów i oprogramowanie prawdziwego komputera Voyagera nie są publiczne. Zapożyczone są tylko proporcje i ograniczenia. Szczegóły w <a href="https://github.com/bartekel/fds-sim/blob/main/README.pl.md">README</a>. Obok jest też <a href="./">symulator łącza</a>: co dzieje się z ramką w drodze na Ziemię.</p>
+</main>
+
+<footer>Kod: <a href="https://github.com/bartekel/fds-sim">github.com/bartekel/fds-sim</a> (licencja MIT). Blog: <a href="https://techsimplifiedbybart.substack.com/">TechSimplified by Bart</a>.</footer>
+
+<script>
+"use strict";
+const WASM = /*WASM_BASE64*/"";
+const SCENARIOS = /*SCENARIOS*/{};
+const term = document.getElementById('term'), input = document.getElementById('cmd');
+const enc = new TextEncoder(), dec = new TextDecoder();
+let ex, mem, pending = '', runToken = 0;
+const hist = []; let hpos = 0;
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function paint(line) {
+  if (line.startsWith('#')) return `<span class="c">${esc(line)}</span>`;
+  if (line.startsWith('fds> ')) return `<span class="p">fds&gt;</span> ${esc(line.slice(5))}`;
+  return esc(line).replace(/\b(YES|checksum OK)\b/g, '<span class="y">$1</span>')
+                  .replace(/\b(NO)\b|carrier without data/g, m => `<span class="n">${m}</span>`);
+}
+function print(text) {
+  pending += text;
+  const parts = pending.split('\n'); pending = parts.pop();
+  if (!parts.length) return;
+  term.insertAdjacentHTML('beforeend', parts.map(paint).join('\n') + '\n');
+  term.scrollTop = term.scrollHeight;
+}
+
+const wasi = new Proxy({
+  fd_write(fd, iovs, n, nwritten) {
+    const v = new DataView(mem.buffer); let total = 0, s = '';
+    for (let i = 0; i < n; i++) {
+      const p = v.getUint32(iovs + 8 * i, true), l = v.getUint32(iovs + 8 * i + 4, true);
+      s += dec.decode(new Uint8Array(mem.buffer, p, l)); total += l;
+    }
+    print(s); v.setUint32(nwritten, total, true); return 0;
+  },
+  fd_fdstat_get(fd, buf) { new Uint8Array(mem.buffer, buf, 24).fill(0); new DataView(mem.buffer).setUint8(buf, 2); return 0; },
+  fd_seek() { return 70; },
+  fd_close() { return 0; },
+  environ_sizes_get(a, b) { const v = new DataView(mem.buffer); v.setUint32(a, 0, true); v.setUint32(b, 0, true); return 0; },
+  environ_get() { return 0; },
+  args_sizes_get(a, b) { const v = new DataView(mem.buffer); v.setUint32(a, 0, true); v.setUint32(b, 0, true); return 0; },
+  args_get() { return 0; },
+  proc_exit(c) { throw new Error('exit ' + c); }
+}, { get: (t, k) => t[k] || (() => 52) });
+
+function exec(line) {
+  const p = ex.fds_buffer(), bytes = enc.encode(line).slice(0, 255);
+  const m = new Uint8Array(mem.buffer, p, 256); m.fill(0); m.set(bytes);
+  if (!line.trim()) return;
+  if (!ex.fds_command()) print('  (w przeglądarce nie da się wyjść, ale można zacząć od nowa)\n');
+}
+function fresh() { runToken++; term.textContent = ''; ex.fds_init(); }
+
+async function scenario(name) {
+  const my = ++runToken;
+  term.textContent = ''; ex.fds_init();
+  print(`\n# ===== ${name} =====\n`);
+  for (const line of SCENARIOS[name].split('\n')) {
+    if (my !== runToken) return;
+    exec(line);
+    await new Promise(r => setTimeout(r, line.startsWith('#') ? 90 : 650));
+  }
+  print('\n# Teraz Twoja kolej: wpisz polecenie poniżej.\n');
+}
+
+(async () => {
+  const bin = Uint8Array.from(atob(WASM), c => c.charCodeAt(0));
+  const { instance } = await WebAssembly.instantiate(bin, { wasi_snapshot_preview1: wasi });
+  ex = instance.exports; mem = ex.memory;
+  ex._initialize();
+  ex.fds_init();
+  print('Wybierz scenariusz albo wpisz polecenie, np. run 3\n');
+})();
+
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => scenario(b.dataset.s));
+document.getElementById('help').onclick = () => { runToken++; exec('help'); input.focus(); };
+document.getElementById('fresh').onclick = () => { fresh(); input.focus(); };
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault(); runToken++;
+  const line = input.value; input.value = '';
+  if (line.trim()) { hist.push(line); hpos = hist.length; }
+  exec(line);
+};
+input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hpos > 0) { input.value = hist[--hpos]; e.preventDefault(); }
+  if (e.key === 'ArrowDown') { hpos = Math.min(hist.length, hpos + 1); input.value = hist[hpos] || ''; e.preventDefault(); }
+});
+</script>
+</body>
+</html>
