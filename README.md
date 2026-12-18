@@ -32,7 +32,7 @@ I care a lot about building bridges to my students' world. They arrive with phon
 The series on my blog [TechSimplified by Bart](https://techsimplifiedbybart.substack.com/) (in Polish):
 
 1. ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (roughly "J23 is transmitting again", a nod to a Polish 1960s spy series): an essay on the November 2026 outage and the people who fixed it.
-2. "4/0, czyli o brakach w pamięci Voyagera" ("4/0, or Voyager running out of memory"): the spacecraft's computers and memory, and the 2024 code relocation. The fds-sim console was built for it.
+2. ["4/0, czyli o brakach w pamięci Voyagera"](https://techsimplifiedbybart.substack.com/p/40-czyli-o-brakach-w-pamieci-voyagera) ("4/0, or Voyager running out of memory"): the spacecraft's computers and memory, and the 2024 code relocation. The fds-sim console was built for it.
 3. A post on the signal (in the works): carrier, modulation and frames. The link simulator was built for it.
 
 I also wrote all this for fun, as an excuse to get back to C after many years.

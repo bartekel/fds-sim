@@ -32,7 +32,7 @@ Zależy mi na budowaniu mostów do świata moich studentów. Przychodzą z telef
 Seria na blogu [TechSimplified by Bart](https://techsimplifiedbybart.substack.com/):
 
 1. [„J23 znowu nadaje”](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje): esej o awarii z listopada 2026 i ludziach, którzy ją naprawiali.
-2. „4/0, czyli o brakach w pamięci Voyagera”: komputery i pamięć sondy oraz przenoszenie kodu w 2024 roku. To do niego powstała konsola fds-sim.
+2. [„4/0, czyli o brakach w pamięci Voyagera”](https://techsimplifiedbybart.substack.com/p/40-czyli-o-brakach-w-pamieci-voyagera): komputery i pamięć sondy oraz przenoszenie kodu w 2024 roku. To do niego powstała konsola fds-sim.
 3. Wpis o sygnale (w przygotowaniu): nośna, modulacja i ramki. Do niego powstał symulator łącza.
 
 Napisałem to wszystko też dla frajdy, bo przy okazji wracam do C po latach.
