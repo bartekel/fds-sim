@@ -20,9 +20,14 @@ I care a lot about building bridges to my students' world. They arrive with phon
 
 I wrote about the November 2026 outage and the people who fixed it in an essay, ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (Polish, roughly "J23 is transmitting again", a nod to a Polish 1960s spy series), on my blog TechSimplified by Bart. This repository is the hands-on part. A second, more technical post on Voyager's computers, memory and signal is in the works, and this simulator will be its playground. I also wrote it for fun, as an excuse to get back to C after many years.
 
-## Link simulator in the browser
+## In the browser, nothing to install
 
-The emulator shows what happens inside the spacecraft computer. What happens to a frame on its way to Earth (carrier, modulation, noise, sync word) is shown by the [**Voyager link simulator**](https://bartekel.github.io/fds-sim/) (interface in Polish). Code and a short guide are in [`docs/`](docs/). It runs in the browser, nothing to install.
+- [**fds-sim console**](https://bartekel.github.io/fds-sim/konsola.html): the same emulator compiled to WebAssembly, with buttons that replay the scenarios.
+- [**Voyager link simulator**](https://bartekel.github.io/fds-sim/): what happens to a frame on its way to Earth (carrier, modulation, noise, sync word).
+
+Both pages have a Polish interface (the console output is in English). Guides are in [`docs/`](docs/); `make web` rebuilds the console (see [`web/build.py`](web/build.py)).
+
+![Scenario 01: one flipped bit in the state vector, carrier without frames, and the fix](docs/fds-sim-scenariusz-01.gif)
 
 ## Build and run
 

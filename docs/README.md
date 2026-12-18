@@ -4,6 +4,8 @@
 
 **Na żywo:** https://bartekel.github.io/fds-sim/
 
+Obok jest [konsola fds-sim](https://bartekel.github.io/fds-sim/konsola.html): sam emulator komputera FDS w przeglądarce (WebAssembly), z przyciskami do odtwarzania scenariuszy i instrukcją na stronie. Budowanie: `make web`.
+
 [English summary below](#english)
 
 `fds-sim` w katalogu głównym emuluje komputer danych FDS, czyli to, co dzieje się na pokładzie. Ta strona pokazuje, co dzieje się potem: jak bity z ramki telemetrii trafiają na falę nośną, przelatują prawie 26 miliardów kilometrów i jak odbiornik na Ziemi szuka w nich początku każdej ramki. To ten sam przypadek, który w listopadzie 2026 opisywano zdaniem „nośna jest, ramek nie ma”.
