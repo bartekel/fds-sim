@@ -8,6 +8,17 @@ In November 2026 Voyager 1, one light-day from Earth, kept sending its carrier b
 
 `fds-sim` lets you break and fix a computer like that on your laptop.
 
+## See it and try it in the browser
+
+This project was built for a series of posts about Voyager on my blog TechSimplified by Bart. It shows two real spacecraft failures from the inside and lets you trigger and fix them yourself. There are two pages, both with nothing to install (interfaces in Polish, console output in English):
+
+- **[fds-sim console](https://bartekel.github.io/fds-sim/konsola.html): the computer on board.** The same C emulator as in this repository, compiled to WebAssembly. Buttons replay the scenarios: a bad bit in the state vector (November 2026), a dead memory chip and code relocation (2023/24), a noisy channel. Then break things yourself: `flip`, `diff`, `poke`, `relocate`.
+- **[Link simulator](https://bartekel.github.io/fds-sim/): a frame's way to Earth.** Carrier, modulation (amplitude, frequency, phase), noise, Doppler, a Lissajous figure, a spectrum and a receiver hunting for the sync word. It shows what "carrier but no frames" actually means. A separate JavaScript page, independent of the emulator.
+
+![Scenario 01: one flipped bit in the state vector, carrier without frames, and the fix](docs/fds-sim-scenariusz-01.gif)
+
+The same as a video, with interstellar plasma sounds recorded by Voyager 1 in the background: [YouTube](https://youtu.be/pSxEyQg49ec). Guides for both pages are in [`docs/`](docs/); `make web` rebuilds the console (see [`web/build.py`](web/build.py)).
+
 > **This is a teaching model, not the real FDS.** The real FDS instruction set and flight software are not public. Only the proportions and constraints are borrowed: 16-bit words, 8K words of memory in two banks, only the lower 4K directly addressable, "registers" kept in ordinary RAM, a small instruction set, a fixed time slot for DMA in every instruction. Everything else is invented.
 
 ## Why this exists
@@ -18,16 +29,13 @@ Voyager is the best answer I know. When a memory chip died in 2024, the engineer
 
 I care a lot about building bridges to my students' world. They arrive with phones, games and chatbots that write code for them, so a whiteboard full of ones and zeros can look like a museum to them. I don't want to give up on the fundamentals because of that, or water them down into a fairy tale. I'd rather hand them a good story and something they can break and fix themselves. To cross that bridge, though, they still need to understand bits, addresses and what the processor actually executes.
 
-I wrote about the November 2026 outage and the people who fixed it in an essay, ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (Polish, roughly "J23 is transmitting again", a nod to a Polish 1960s spy series), on my blog TechSimplified by Bart. This repository is the hands-on part. A second, more technical post on Voyager's computers, memory and signal is in the works, and this simulator will be its playground. I also wrote it for fun, as an excuse to get back to C after many years.
+The series on my blog [TechSimplified by Bart](https://techsimplifiedbybart.substack.com/) (in Polish):
 
-## In the browser, nothing to install
+1. ["J23 znowu nadaje"](https://techsimplifiedbybart.substack.com/p/j23-znowu-nadaje) (roughly "J23 is transmitting again", a nod to a Polish 1960s spy series): an essay on the November 2026 outage and the people who fixed it.
+2. "4/0, czyli o brakach w pamięci Voyagera" ("4/0, or Voyager running out of memory"): the spacecraft's computers and memory, and the 2024 code relocation. The fds-sim console was built for it.
+3. A post on the signal (in the works): carrier, modulation and frames. The link simulator was built for it.
 
-- [**fds-sim console**](https://bartekel.github.io/fds-sim/konsola.html): the same emulator compiled to WebAssembly, with buttons that replay the scenarios.
-- [**Voyager link simulator**](https://bartekel.github.io/fds-sim/): what happens to a frame on its way to Earth (carrier, modulation, noise, sync word).
-
-Both pages have a Polish interface (the console output is in English). Guides are in [`docs/`](docs/); `make web` rebuilds the console (see [`web/build.py`](web/build.py)).
-
-![Scenario 01: one flipped bit in the state vector, carrier without frames, and the fix](docs/fds-sim-scenariusz-01.gif)
+I also wrote all this for fun, as an excuse to get back to C after many years.
 
 The same as a video, with interstellar plasma sounds recorded by Voyager 1 in the background: [YouTube](https://youtu.be/pSxEyQg49ec).
 
